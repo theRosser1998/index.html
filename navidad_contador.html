@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#062d25">
+<title>Cuenta regresiva para Navidad 🎄</title>
+<style>
+:root{--gold:#f8d77a;--cream:#fff8e8;--green:#07382d;--red:#b52635}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 38%,#17634b 0%,#0a3b30 42%,#031d19 100%);display:flex;align-items:center;justify-content:center;padding:28px 16px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,transparent 0 35%,#0008 100%)}
+.snow{position:fixed;inset:-10vh 0 0;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-12px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.8;box-shadow:0 0 8px #fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(115vh) translateX(35px)}}
+.card{position:relative;z-index:1;width:min(100%,560px);text-align:center;padding:34px 22px 30px;border:1px solid #f8d77a66;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#001b1670);box-shadow:0 20px 70px #0006,inset 0 0 35px #f8d77a0b;backdrop-filter:blur(5px)}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:600 11px Arial,sans-serif;color:var(--gold)}
+h1{font-size:clamp(2.2rem,9vw,4.3rem);line-height:1.03;margin:13px 0 8px;color:var(--gold);text-shadow:0 0 22px #f8d77a55}
+.subtitle{font:15px/1.5 Arial,sans-serif;color:#f7f0dc;margin:0 auto 20px;max-width:370px}
+.tree{font-size:clamp(75px,20vw,112px);line-height:1.2;filter:drop-shadow(0 0 20px #f8d77a55);animation:glow 2.8s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 30px #f8d77a99)}}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:25px 0 20px}
+.unit{padding:16px 5px 13px;border-radius:15px;background:#001b1680;border:1px solid #f8d77a55}
+.number{display:block;font:bold clamp(1.7rem,7vw,2.7rem)/1 Arial,sans-serif;color:#fff}
+.unit span:last-child{display:block;margin-top:9px;font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.message{font:italic 18px/1.5 Georgia,serif;color:#fff2cb;margin:18px 0 0}
+.footer{font:11px Arial,sans-serif;letter-spacing:.12em;color:#d6e5d9a8;margin-top:25px}
+.gifts{font-size:27px;letter-spacing:12px;margin-top:15px}
+@media(max-width:360px){.card{padding:27px 13px}.countdown{gap:5px}.unit{padding:14px 2px}.unit span:last-child{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main class="card">
+  <div class="eyebrow">La magia está por comenzar</div>
+  <h1>¡Navidad<br>está llegando!</h1>
+  <p class="subtitle">Que nunca falten la ilusión, los abrazos y los momentos que hacen especial esta época. ✨</p>
+  <div class="tree" aria-hidden="true">🎄</div>
+  <div class="countdown" id="countdown" aria-label="Cuenta regresiva">
+    <div class="unit"><strong class="number" id="days">00</strong><span>Días</span></div>
+    <div class="unit"><strong class="number" id="hours">00</strong><span>Horas</span></div>
+    <div class="unit"><strong class="number" id="minutes">00</strong><span>Minutos</span></div>
+    <div class="unit"><strong class="number" id="seconds">00</strong><span>Segundos</span></div>
+  </div>
+  <p class="message" id="message">Cada segundo nos acerca a una noche llena de magia. 🎁</p>
+  <div class="gifts" aria-hidden="true">🎁 ✨ 🎁</div>
+  <div class="footer">FELIZ NAVIDAD · 25 DE DICIEMBRE DE 2026</div>
+</main>
+<script>
+const target = new Date(2026, 11, 25, 0, 0, 0).getTime();
+const pad = n => String(n).padStart(2, '0');
+function update(){
+  const diff = target - Date.now();
+  if(diff <= 0){
+    document.getElementById('countdown').innerHTML = '<div class="unit" style="grid-column:1/-1"><strong class="number" style="font-size:clamp(1.6rem,7vw,2.5rem)">¡ES NAVIDAD!</strong><span>Que la magia llene tu hogar</span></div>';
+    document.getElementById('message').textContent = '¡Feliz Navidad! Que hoy esté lleno de amor, paz y momentos inolvidables. ❤️';
+    document.querySelector('h1').innerHTML = '¡Feliz<br>Navidad!';
+    return;
+  }
+  document.getElementById('days').textContent = pad(Math.floor(diff/86400000));
+  document.getElementById('hours').textContent = pad(Math.floor(diff%86400000/3600000));
+  document.getElementById('minutes').textContent = pad(Math.floor(diff%3600000/60000));
+  document.getElementById('seconds').textContent = pad(Math.floor(diff%60000/1000));
+}
+update(); setInterval(update,1000);
+const snow=document.getElementById('snow');
+for(let i=0;i<48;i++){const flake=document.createElement('i');flake.style.left=Math.random()*100+'%';flake.style.animationDuration=(6+Math.random()*10)+'s';flake.style.animationDelay=(-Math.random()*15)+'s';flake.style.opacity=(.3+Math.random()*.7);flake.style.transform='scale('+(0.5+Math.random()*1.2)+')';snow.appendChild(flake)}
+</script>
+</body>
+</html>
